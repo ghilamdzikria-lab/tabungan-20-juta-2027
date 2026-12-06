@@ -39,7 +39,7 @@ else:
         "input": "#FFFFFF", "shadow": "rgba(23,43,36,.04)"
     }
 
-st.markdown(f"""
+st.markdown("""
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
