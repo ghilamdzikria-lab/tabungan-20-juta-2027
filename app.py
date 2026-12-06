@@ -20,127 +20,68 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Tampilan saja: CSS ini tidak mengubah perhitungan, penyimpanan, atau fungsi aplikasi.
-st.markdown("""
+# Tema tampilan: toggle ini mengubah palet CSS aplikasi tanpa mengubah data atau perhitungan.
+with st.sidebar:
+    dark_mode = st.toggle("Mode gelap", value=False, help="Ubah tampilan aplikasi menjadi gelap atau terang.")
+
+if dark_mode:
+    palette = {
+        "page": "#101715", "surface": "#18221F", "surface2": "#202D28",
+        "ink": "#F1F6F3", "muted": "#A4B5AD", "line": "#2B3B34",
+        "green": "#42C99A", "green_dark": "#26A77A", "green_soft": "#203B31",
+        "input": "#202D28", "shadow": "rgba(0,0,0,.18)"
+    }
+else:
+    palette = {
+        "page": "#F5F8F6", "surface": "#FFFFFF", "surface2": "#F0F5F2",
+        "ink": "#172B24", "muted": "#718078", "line": "#E3EBE6",
+        "green": "#168A68", "green_dark": "#0D6B50", "green_soft": "#E8F5EF",
+        "input": "#FFFFFF", "shadow": "rgba(23,43,36,.04)"
+    }
+
+st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
-:root {
-    --ink: #172B3A;
-    --muted: #718096;
-    --green: #168A68;
-    --green-dark: #0D6B50;
-    --green-soft: #E9F5F0;
-    --line: #E6ECEF;
-    --surface: #FFFFFF;
-    --page: #F5F7F8;
-}
-html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-}
-.stApp {
-    background: var(--page);
-    color: var(--ink);
-}
-[data-testid="stHeader"] { background: transparent; }
-.block-container {
-    max-width: 1180px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-h1, h2, h3, [data-testid="stMetricLabel"] {
-    font-family: 'Manrope', sans-serif !important;
-    color: var(--ink);
-}
-h1 {
-    font-size: clamp(1.8rem, 3vw, 2.45rem) !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.045em !important;
-}
-h2 { font-weight: 750 !important; letter-spacing: -0.025em; }
-h3 { font-weight: 700 !important; }
-p, label, .stCaption { color: #526473; }
-[data-testid="stSidebar"] {
-    background: #FFFFFF;
-    border-right: 1px solid var(--line);
-}
-[data-testid="stSidebar"] > div:first-child { padding-top: 1.5rem; }
-[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 { color: var(--ink); }
-[data-testid="stTabs"] [role="tablist"] {
-    gap: 8px;
-    border-bottom: 1px solid var(--line);
-}
-[data-testid="stTabs"] button[role="tab"] {
-    border-radius: 10px 10px 0 0;
-    padding: 0.75rem 1rem;
-    font-weight: 600;
-}
-[data-testid="stTabs"] button[aria-selected="true"] {
-    color: var(--green-dark);
-    border-bottom: 3px solid var(--green);
-}
-[data-testid="stMetric"] {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
-    box-shadow: 0 3px 12px rgba(23,43,58,0.035);
-}
-[data-testid="stMetricLabel"] {
-    color: var(--muted) !important;
-    font-size: 0.82rem !important;
-    font-weight: 600 !important;
-}
-[data-testid="stMetricValue"] {
-    color: var(--ink) !important;
-    font-family: 'Manrope', sans-serif !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.035em;
-}
-[data-testid="stProgress"] > div > div {
-    background: var(--green) !important;
-    border-radius: 99px;
-}
-.stButton > button, .stFormSubmitButton > button, .stDownloadButton > button {
-    border-radius: 11px;
-    min-height: 2.8rem;
-    font-weight: 700;
-    border: 1px solid #DCE5E8;
-    transition: all .15s ease;
-}
-.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"] {
-    background: var(--green);
-    color: white;
-    border: 1px solid var(--green);
-}
-.stButton > button[kind="primary"]:hover,
-.stFormSubmitButton > button[kind="primary"]:hover {
-    background: var(--green-dark);
-    border-color: var(--green-dark);
-}
-.stTextInput input, .stNumberInput input, .stDateInput input,
-.stSelectbox div[data-baseweb="select"] {
-    border-radius: 10px !important;
-}
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-}
-[data-testid="stAlert"] { border-radius: 12px; }
-hr { border-color: var(--line) !important; }
-.small-note {
-    color: var(--muted);
-    font-size: .85rem;
-}
-@media (max-width: 768px) {
-    .block-container { padding: 1rem 1rem 2rem; }
-    h1 { font-size: 1.7rem !important; }
-    [data-testid="stMetric"] { padding: 13px 14px; }
-    [data-testid="stMetricValue"] { font-size: 1.45rem !important; }
-    [data-testid="stTabs"] button[role="tab"] { padding: .65rem .55rem; font-size: .85rem; }
-}
+:root {{
+  --page:{palette['page']}; --surface:{palette['surface']}; --surface2:{palette['surface2']};
+  --ink:{palette['ink']}; --muted:{palette['muted']}; --line:{palette['line']};
+  --green:{palette['green']}; --green-dark:{palette['green_dark']};
+  --green-soft:{palette['green_soft']}; --input:{palette['input']}; --shadow:{palette['shadow']};
+}}
+html, body, [class*="css"] {{ font-family:'DM Sans',sans-serif; }}
+.stApp {{ background:var(--page); color:var(--ink); }}
+[data-testid="stHeader"] {{ background:transparent; }}
+.block-container {{ max-width:1180px; padding-top:1.7rem; padding-bottom:3rem; }}
+h1,h2,h3,[data-testid="stMetricLabel"] {{ font-family:'Manrope',sans-serif !important; color:var(--ink) !important; }}
+h1 {{ font-size:clamp(1.8rem,3vw,2.35rem) !important; font-weight:800 !important; letter-spacing:-.045em !important; }}
+h2 {{ font-weight:750 !important; letter-spacing:-.025em; }}
+h3 {{ font-weight:700 !important; }}
+p, label, .stCaption, [data-testid="stMarkdownContainer"] {{ color:var(--ink); }}
+[data-testid="stSidebar"] {{ background:var(--surface); border-right:1px solid var(--line); }}
+[data-testid="stSidebar"] > div:first-child {{ padding-top:1.2rem; }}
+[data-testid="stTabs"] [role="tablist"] {{ gap:6px; border-bottom:1px solid var(--line); }}
+[data-testid="stTabs"] button[role="tab"] {{ border-radius:10px 10px 0 0; padding:.65rem .85rem; font-weight:600; }}
+[data-testid="stTabs"] button[aria-selected="true"] {{ color:var(--green) !important; border-bottom:3px solid var(--green); }}
+[data-testid="stMetric"] {{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:0 4px 14px var(--shadow); }}
+[data-testid="stMetricLabel"] {{ color:var(--muted) !important; font-size:.82rem !important; font-weight:600 !important; }}
+[data-testid="stMetricValue"] {{ color:var(--ink) !important; font-family:'Manrope',sans-serif !important; font-weight:800 !important; letter-spacing:-.035em; font-size:clamp(1.05rem,2vw,1.65rem) !important; overflow-wrap:anywhere; }}
+[data-testid="stProgress"] > div {{ background:var(--surface2); border-radius:99px; }}
+[data-testid="stProgress"] > div > div {{ background:var(--green) !important; border-radius:99px; }}
+.stButton > button,.stFormSubmitButton > button,.stDownloadButton > button {{ border-radius:11px; min-height:2.7rem; font-weight:700; border:1px solid var(--line); transition:all .15s ease; }}
+.stButton > button[kind="primary"],.stFormSubmitButton > button[kind="primary"] {{ background:var(--green); color:#fff; border:1px solid var(--green); }}
+.stButton > button[kind="primary"]:hover,.stFormSubmitButton > button[kind="primary"]:hover {{ background:var(--green-dark); border-color:var(--green-dark); }}
+.stTextInput input,.stNumberInput input,.stDateInput input,.stSelectbox div[data-baseweb="select"] {{ border-radius:10px !important; background:var(--input) !important; }}
+[data-testid="stDataFrame"],[data-testid="stTable"] {{ border:1px solid var(--line); border-radius:12px; overflow:hidden; }}
+[data-testid="stAlert"] {{ border-radius:12px; }}
+hr {{ border-color:var(--line) !important; }}
+.small-note {{ color:var(--muted); font-size:.82rem; letter-spacing:.08em; font-weight:700; }}
+@media(max-width:768px) {{
+ .block-container {{ padding:1rem .8rem 2rem; }}
+ h1 {{ font-size:1.65rem !important; }}
+ [data-testid="stMetric"] {{ padding:12px; }}
+ [data-testid="stMetricValue"] {{ font-size:1.05rem !important; }}
+ [data-testid="stTabs"] button[role="tab"] {{ padding:.6rem .4rem; font-size:.78rem; }}
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -195,7 +136,7 @@ def installment_count(month):
 
 st.markdown('<div class="small-note">PERENCANAAN KEUANGAN PRIBADI · 2027</div>', unsafe_allow_html=True)
 st.title("Tabungan 20 Juta")
-st.caption("Catat pemasukan dan tabungan harian. Data disimpan di perangkat yang menjalankan aplikasi.")
+st.caption("Catat pemasukan dan tabungan harian. Data disimpan pada penyimpanan aplikasi.")
 
 df = load_data()
 total_income = int(df["income"].sum()) if not df.empty else 0
